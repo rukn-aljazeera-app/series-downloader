@@ -1,0 +1,28 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Series Downloader – مدير تحميل المسلسلات</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="bg"><i></i><i></i><i></i></div>
+<header class="glass top"><div class="logo">⬇ <b>Series Downloader</b><small>مدير تحميل المسلسلات</small></div>
+<nav id="tabs"><button data-t="home" class="on">الرئيسية</button><button data-t="eps">الحلقات</button><button data-t="dl">التحميلات <span id="cnt" class="badge">0</span></button><button data-t="set">الإعدادات</button></nav></header>
+<main>
+<section id="home" class="tab on">
+ <div class="glass hero"><h1>حمّل مسلسلك دفعة واحدة</h1><p>الصق رابط صفحة المسلسل من مصدر مسموح بالتحميل منه.</p>
+ <form id="f"><input id="url" type="url" placeholder="https://example.com/series/..." dir="ltr"><button class="btn" type="submit">تحليل الرابط</button></form>
+ <div id="msg" class="note"></div>
+ <button class="link" id="demo" type="button">جرّب بمصدر تجريبي مدمج (ملفات عشوائية صغيرة)</button>
+ </div>
+ <div id="card" class="glass show" hidden><div class="poster" id="poster">🎬</div><div><h2 id="sname"></h2><div class="stats"><span id="sc"></span><span id="ec"></span></div><div class="demo-tag" id="plug"></div><button class="btn" id="goeps">عرض الحلقات</button></div></div>
+ <div class="glass note2">البرنامج بيشتغل مع الصفحات المفتوحة اللي فيها روابط ملفات فيديو مباشرة بس. مبيتخطاش تسجيل دخول ولا Cloudflare ولا CAPTCHA ولا DRM، ولا بيدّعي دعم أي موقع قبل التجربة. استخدمه للمحتوى المسموح لك بتحميله فقط.</div>
+</section>
+<section id="eps" class="tab"><div class="glass bar"><button class="btn sm" id="selAll">تحديد الكل</button><button class="btn sm ghost" id="selNone">إلغاء التحديد</button><button class="btn sm" id="dlSel">تحميل المحدد</button><button class="btn sm" id="dlAll">تحميل جميع المواسم</button></div>
+<div class="glass bar zipbar"><label>الجودة: <select id="q"><option>2160p</option><option selected>1080p</option><option>720p</option><option>480p</option></select></label><button class="btn" id="zip">⬇ تحميل كل الحلقات في ملف ZIP واحد</button><a class="btn ghost" id="zipget" hidden>جاهز: نزّل الـ ZIP</a></div><div id="list"><div class="glass empty">حلّل رابط مسلسل الأول.</div></div></section>
+<section id="dl" class="tab"><div id="queue"><div class="glass empty">مفيش تحميلات.</div></div></section>
+<section id="set" class="tab"><form class="glass form" id="sf">
+<label id="dirl">مجلد الحفظ<input name="saveDir" value="./downloads" dir="ltr"></label>
+<label>عدد التحميلات المتزامنة<input name="concurrent" type="number" min="1" max="10" value="3"></label>
+<label>الجودة المفضلة<select name="quality"><option>2160p</option><option selected>1080p</option><option>720p</option><option>480p</option></select></label>
+<label>الحد الأقصى للسرعة (MB/s، 0 = بلا حد)<input name="maxSpeedMBps" type="number" min="0" value="0"></label>
+<label class="chk"><input name="keepHistory" type="checkbox" checked> الاحتفاظ بسجل التحميلات</label>
+<button class="btn" type="submit">حفظ</button> <button class="btn ghost" type="button" id="clear">مسح كل الملفات المؤقتة</button><div id="hostnote" class="note2" hidden></div><span id="saved"></span></form></section>
+</main><script src="app.js"></script></body></html>
