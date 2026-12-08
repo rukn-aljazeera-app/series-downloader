@@ -1,0 +1,1 @@
+{"name":"series-downloader","version":"0.3.0","engines":{"node":">=22.2"},"scripts":{"start":"node server.js"}}
